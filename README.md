@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+LEK-VarroaScan
 
-## Getting Started
+LEK-VarroaScan is a web application for collecting and reviewing images of honeybee hive bottom boards (bunnbrett) for Varroa mite monitoring. Beekeepers can upload or capture images, which are stored and processed using AI-assisted detection to identify potential Varroa mites. The application also provides an administrative interface for managing submissions and reviewing detection results.
 
-First, run the development server:
+Tech Stack
+Framework: Next.js 16, React 19, TypeScript
+Styling: Tailwind CSS 4
+Backend: Supabase (database, authentication and storage)
+AI: Roboflow (object detection)
+Testing: Vitest
+Deployment: Vercel
+Getting Started
+Requirements
+Node.js
+npm
+Supabase project
+Roboflow API access
+Installation
+bash
+# Clone repository
+git clone https://github.com/TFjereide/LEK_VarroaScan_DEV.git
 
-```bash
+cd LEK_VarroaScan_DEV
+
+# Install dependencies
+npm install
+
+Environment Variables
+
+Create a .env.local file in the project root:
+
+env
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+
+# Roboflow
+ROBOFLOW_API_KEY=
+ROBOFLOW_ENDPOINT=
+ROBOFLOW_MODEL_ID=
+
+# Configuration
+DETECTOR=roboflow
+NEXT_PUBLIC_APP_ENV=development
+NEXT_PUBLIC_APP_VERSION=
+
+
+Keep all secret keys out of version control. In particular, ROBOFLOW_API_KEY must only be used server-side.
+
+Database Setup
+
+Configure your Supabase project and apply the migrations located in:
+
+text
+supabase/migrations/
+
+
+The application also requires the varroa-submissions storage bucket.
+
+Run Locally
+bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Available Scripts
+Command	Description
+npm run dev	Start development server
+npm run build	Build for production
+npm run start	Start production server
+npm run lint	Run ESLint
+npm run typecheck	Run TypeScript checks
+npm run test	Run Vitest
+Project Structure
+text
+├── public/                 # Static assets and PWA resources
+├── src/
+│   ├── app/                # Next.js routes and pages
+│   ├── components/         # Reusable UI components
+│   └── lib/
+│       ├── auth/           # Authentication and authorization
+│       ├── roboflow/       # AI detection integration
+│       ├── submissions/    # Submission logic
+│       ├── supabase/       # Supabase configuration
+│       ├── varroaSubmissionsDb.ts
+│       └── varroaWorkflow.ts
+├── supabase/
+│   └── migrations/         # Database migrations
+├── package.json
+└── README.md
 
-## Learn More
+AI Detection
 
-To learn more about Next.js, take a look at the following resources:
+Image analysis is handled through a detector abstraction, currently configured to use Roboflow.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The detector returns potential mite detections, confidence scores and estimated counts. Detection thresholds are configurable and should be considered experimental until validated against manually reviewed images.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Deployment
 
-## Deploy on Vercel
+The application is configured for Next.js deployment on Vercel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Make sure all required environment variables are configured in the deployment environment and that the Supabase database and storage bucket are properly initialized.
